@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lightbox demo</title>
+    <link rel="stylesheet" href="../src/lightbox.css" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      body {
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+        gap: 1rem;
+      }
+      .grid figure {
+        margin: 0;
+      }
+      .grid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 0.25rem;
+      }
+      .grid figcaption {
+        font-size: 0.875rem;
+        opacity: 0.75;
+      }
+      a:focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 2px;
+      }
+      fieldset {
+        margin-block: 1rem;
+      }
+      output {
+        display: block;
+        font-family: ui-monospace, monospace;
+        font-size: 0.875rem;
+        min-height: 1.5em;
+      }
+      /* Per-gallery styling through the className option. */
+      .lightbox.warm {
+        --lightbox-overlay-color: #2b1a0e;
+        --lightbox-overlay-opacity: 0.95;
+        --lightbox-color: #ffe7c2;
+        --lightbox-button-background: rgb(255 231 194 / 0.15);
+        --lightbox-button-radius: 0.5rem;
+        --lightbox-caption-background: rgb(43 26 14 / 0.85);
+        --lightbox-caption-color: #ffe7c2;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lightbox demo</h1>
+    <p>
+      Serve the repository root (<code>npm run demo</code>) and open
+      <code>/demo/</code>. Click a photo, then use the arrow keys, swipe, or the buttons. Esc closes.
+    </p>
+
+    <h2>Captions from figcaption</h2>
+    <fieldset>
+      <legend>Caption position</legend>
+      <label><input type="radio" name="position" value="bottom" checked /> bottom</label>
+      <label><input type="radio" name="position" value="top" /> top</label>
+      <label><input type="radio" name="position" value="outside" /> outside</label>
+    </fieldset>
+    <div class="grid" id="basic">
+      <figure>
+        <a href="images/photo-1.svg"><img src="images/photo-1.svg" alt="A blue landscape" /></a>
+        <figcaption>Photo 1: a wide landscape.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/photo-2.svg"><img src="images/photo-2.svg" alt="An orange portrait" /></a>
+        <figcaption>Photo 2: a tall portrait, to check the height limit.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/photo-3.svg"><img src="images/photo-3.svg" alt="A green square" /></a>
+        <figcaption>Photo 3: square.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/photo-4.svg"><img src="images/photo-4.svg" alt="A purple panorama" /></a>
+        <figcaption>
+          Photo 4: a panorama with a much longer caption, to show how the text wraps inside the width of
+          the image instead of stretching past it.
+        </figcaption>
+      </figure>
+    </div>
+    <output id="events" aria-live="off"></output>
+
+    <h2>Custom icons and colours</h2>
+    <p>
+      Icons come from <code>&lt;template data-lightbox-icon&gt;</code> elements inside the gallery;
+      colours from CSS custom properties on a class passed as <code>className</code>. Captions come from
+      <code>data-caption</code>; no loop.
+    </p>
+    <div class="grid" id="custom">
+      <a href="images/photo-5.svg" data-caption="Photo 5, with custom icons">
+        <img src="images/photo-5.svg" alt="A pink portrait" />
+      </a>
+      <a href="images/photo-6.svg" data-caption="Photo 6, the last one: next is disabled">
+        <img src="images/photo-6.svg" alt="A yellow landscape" />
+      </a>
+      <template data-lightbox-icon="close">
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="11" width="16" height="2" rx="1" transform="rotate(45 12 12)" /><rect x="4" y="11" width="16" height="2" rx="1" transform="rotate(-45 12 12)" /></svg>
+      </template>
+      <template data-lightbox-icon="prev">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 6 8 12l6 6z" /></svg>
+      </template>
+      <template data-lightbox-icon="next">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="m10 6 6 6-6 6z" /></svg>
+      </template>
+    </div>
+
+    <h2>Grouping with data-gallery, and a broken image</h2>
+    <p>Two separate lists share one gallery because they carry the same <code>data-gallery</code>.</p>
+    <div class="grid">
+      <a class="grouped" data-gallery="pair" href="images/photo-3.svg"><img src="images/photo-3.svg" alt="First of the pair" /></a>
+      <a class="grouped" href="images/missing.jpg"><img src="images/photo-4.svg" alt="This link points to a missing file" /></a>
+    </div>
+    <div class="grid" style="margin-top: 1rem">
+      <a class="grouped" data-gallery="pair" href="images/photo-1.svg"><img src="images/photo-1.svg" alt="Second of the pair" /></a>
+    </div>
+
+    <script type="module">
+      import { createLightbox } from '../src/lightbox.js';
+
+      const output = document.getElementById('events');
+      let basic;
+      const mount = (captionPosition) => {
+        basic?.destroy();
+        basic = createLightbox('#basic', { captionsData: 'figcaption', captionPosition });
+        for (const type of ['open', 'change', 'close', 'error']) {
+          basic.addEventListener(type, ({ detail }) => {
+            output.textContent = `${type}: image ${detail.index + 1} of ${detail.total}`;
+          });
+        }
+      };
+      mount('bottom');
+      document.querySelectorAll('input[name=position]').forEach((input) => {
+        input.addEventListener('change', () => mount(input.value));
+      });
+
+      createLightbox('#custom', { captionsData: 'data-caption', className: 'warm', loop: false });
+      createLightbox('a.grouped', { captionsData: 'alt' });
+    </script>
+  </body>
+</html>

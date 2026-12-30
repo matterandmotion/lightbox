@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(280 65% 55%)"/>
+      <stop offset="1" stop-color="hsl(330 60% 30%)"/>
+    </linearGradient>
+  </defs>
+  <rect width="1800" height="900" fill="url(#g)"/>
+  <circle cx="1296" cy="270" r="108" fill="hsl(310 90% 85%)" opacity="0.8"/>
+  <path d="M0 702 L540 450 L990 648 L1350 522 L1800 720 V900 H0 Z" fill="hsl(330 50% 20%)" opacity="0.7"/>
+  <text x="50%" y="88%" fill="#fff" font-family="system-ui, sans-serif" font-size="63" text-anchor="middle">Photo 4</text>
+</svg>
