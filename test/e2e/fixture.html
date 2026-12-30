@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lightbox test page</title>
+    <link rel="stylesheet" href="/src/lightbox.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 1rem;
+        font-family: sans-serif;
+      }
+      .gallery {
+        display: flex;
+        gap: 0.5rem;
+        margin-block: 1rem;
+      }
+      .gallery img {
+        display: block;
+        width: 120px;
+        height: 80px;
+      }
+      figure {
+        margin: 0;
+      }
+      .spacer {
+        height: 300vh;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="before">Before</button>
+    <div class="gallery" id="main">
+      <figure>
+        <a href="/img/one.svg?w=1200&h=800"><img src="/img/one.svg?w=120&h=80" alt="One" /></a>
+        <figcaption>First caption</figcaption>
+      </figure>
+      <figure>
+        <a href="/img/two.svg?w=1200&h=800" data-srcset="/img/two.svg?w=400&h=267 400w, /img/two.svg?w=1600&h=1067 1600w" data-sizes="100vw"><img src="/img/two.svg?w=120&h=80" alt="Two" /></a>
+        <figcaption>Second caption, which is a little longer than the others</figcaption>
+      </figure>
+      <figure>
+        <a href="/img/three.svg?w=800&h=1200&delay=900"><img src="/img/three.svg?w=80&h=120" alt="Three" /></a>
+        <figcaption>Third caption</figcaption>
+      </figure>
+      <figure>
+        <a href="/img/four.svg?w=1600&h=600"><img src="/img/four.svg?w=120&h=45" alt="Four" /></a>
+        <figcaption>Fourth caption</figcaption>
+      </figure>
+    </div>
+    <div class="gallery" id="broken">
+      <a href="/missing.jpg"><img src="/img/broken.svg?w=120&h=80" alt="Broken" /></a>
+    </div>
+    <button id="after">After</button>
+    <div class="spacer"></div>
+
+    <script type="module">
+      import { createLightbox } from '/src/lightbox.js';
+
+      const params = new URLSearchParams(location.search);
+      if (params.has('dir')) document.documentElement.dir = params.get('dir');
+      window.events = [];
+      window.lightbox = createLightbox('.gallery', JSON.parse(params.get('options') || '{}'));
+      for (const type of ['open', 'change', 'close', 'error']) {
+        window.lightbox.addEventListener(type, (event) => window.events.push(`${type}:${event.detail.index}`));
+      }
+      document.body.dataset.ready = '';
+    </script>
+  </body>
+</html>
