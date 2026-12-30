@@ -1,0 +1,64 @@
+{
+  "name": "@matterandmotion/lightbox",
+  "version": "0.1.0",
+  "description": "A small, accessible lightbox built on the native <dialog> element",
+  "keywords": [
+    "lightbox",
+    "gallery",
+    "dialog",
+    "image",
+    "accessible",
+    "a11y",
+    "srcset",
+    "swipe"
+  ],
+  "homepage": "https://github.com/matterandmotion/lightbox#readme",
+  "bugs": "https://github.com/matterandmotion/lightbox/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matterandmotion/lightbox.git"
+  },
+  "license": "MIT",
+  "author": "Matter and Motion",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/lightbox.d.ts",
+      "default": "./src/lightbox.js"
+    },
+    "./lightbox.css": {
+      "types": "./src/lightbox.css.d.ts",
+      "default": "./src/lightbox.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./src/lightbox.js",
+  "types": "./src/lightbox.d.ts",
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "demo": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc -p tsconfig.json",
+    "size": "node scripts/size.mjs",
+    "check": "npm run typecheck && npm test && npm run test:e2e && npm run size"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
